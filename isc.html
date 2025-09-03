@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - ISC Attendance</title>
+    <link rel="stylesheet" href="css/name.css">
+</head>
+<style>
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-image: url('assets/login-bg.png');
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    animation: fadeIn 1s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px; /* space between img, row, and button */
+}
+
+.login-img {
+    width: 620px;
+    height: auto;
+    margin-top: -70px;
+    margin-bottom: -40px;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px; 
+    margin-bottom: -70px;
+}
+
+.textfield {
+    width: 300px; 
+    padding: 10px 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    
+}
+
+.login-btn {
+    width: 500px;
+    height: 80px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #fff;
+    background: transparent;
+    font-size: 18px;
+    font-weight: bold;
+    background-image: url('assets/login-btn.svg');
+    background-size: cover;
+    background-position: center;
+    margin-top: -90px;
+}
+
+
+</style>
+
+<body>
+  <div class="login-container">
+    <img src="assets/scan-title.svg" alt="Title Logo" class="login-img">
+
+    <div class="input-row">
+      <input type="text" id="isc-username" class="textfield" placeholder="Username" onkeydown="checkEnter(event)">
+      <input type="password" id="password" class="textfield" placeholder="Password" onkeydown="checkEnter(event)">
+    </div>
+    
+    <button onclick="login()" class="login-btn"></button>
+  </div>
+
+<script>
+function login() {
+  const user = document.getElementById('isc-username').value;
+  const pass = document.getElementById('password').value;
+
+  if(user === "idniscvhs" && pass === "secret123"){
+    window.location.href = "input.html"; 
+  } else {
+    alert("Username atau password salah!");
+  }
+}
+</script>
+</body>
+
+
+
+</html>

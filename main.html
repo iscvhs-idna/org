@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VHS ISC | Student Council Website</title>
+    <link rel="icon" href="assets/logo_isc.png" type="image/png">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 
@@ -14,7 +15,8 @@
     <div class="overlay"></div>
     <div class="navbar">
         <div class="menu-icon" onclick="toggleDropdown()">
-            <img src="assets/joinus.svg" alt="">
+            <a href="isc.html" class="join-btn"><img src="assets/joinus.svg" alt="Join Us"></a>
+
             <img src="assets/dropdown.svg" alt="">
 
             <div class="dropdown" id="dropdownMenu">
@@ -22,7 +24,7 @@
                     <a href="main.html" class="dropdown-item">Home</a>
                     <a href="archives.html" class="dropdown-item">Archives</a>
                     <a href="members.html" class="dropdown-item">Members</a>
-                    <a href="" class="dropdown-item">Newsletter</a>
+
                 </div>
             </div>
         </div>
@@ -74,13 +76,10 @@
                     </video>
                 </div>
 
-                <h1 class="title passion">Passion drives discipline.</h1>
+                <h1 class="title passion">Passion + discipline.</h1>
 
-                <p class="description">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Possimus quasi vel, ex
-                    eius dolores maiores fugiat rerum porro officia odit ut fugit, aliquid iusto velit, nobis tempora
-                    magni praesentium quam quos. Ad molestiae deserunt sapiente harum excepturi corporis animi rem ipsum
-                    deleniti, sunt a debitis repellendus voluptates exercitationem tenetur ab dicta temporibus
-                    dignissimos quo? Iure quos fugiat aliquam numquam dolorem!</p>
+                <p class="description">We are ISC 2025/2026, carrying the motto: “Faster Alone, Further Together!” <br><br>
+With diverse divisions—Worship, Health, Potential, BPH, Language, Security, Multimedia, and Public Relations—we move as one, bringing vision, creativity, and unity to IDN.</p>
 
             </div>
 
@@ -89,40 +88,47 @@
 
     </div>
 
-
-    <div class="visimisi">
-        <img src="assets/visi-misi.svg" alt="">
-    </div>
     </div>
 
-    <div style="padding-left: 400px; position: relative; margin-top: -880px;">
+    <div style="padding-left: 280px; position: relative; margin-top: -1100px; padding-top: 100px;">
         <img src="assets/divider.svg" alt="">
-    </div>
+        </div>
+
+    <div class="visimisi" style="text-align: center; margin: 20px 0;">
+  <img src="assets/visi-misi.svg" alt="Visi Misi" style="width: 1290px; max-width: 100%; height: auto; margin-bottom: -660px;">
+</div>
+
+
 
     <div class="container"
-        style="background-image: url(assets/members.svg); background-repeat: no-repeat; background-position: center; background-size: 1300px;    margin-top: 900px;">
-        <a class="link-members" href="members.html">Check our our Members!</a>
+        style="background-image: url(assets/members.svg); background-repeat: no-repeat; background-position: center; background-size: 1200px;  margin-top: 900px;">
+        <a class="link-members" href="members.html" style="margin-top: 580px; margin-left: 600px;">Check our our Members!</a>
     </div>
 
-    <div class="container"
-        style="background-image: url(assets/newsletter.svg); background-repeat: no-repeat; background-position: center; background-size: 1300px;    margin-top: 80px;">
+    <div class="container" id="news"
+        style="background-image: url(assets/newsletter.svg); background-repeat: no-repeat; background-position: center; background-size: 1150px;    margin-top: 80px;">
         <a class="link-news" href="contact.html">
             <img src="assets/button.svg" alt="">
         </a>
-        <div class="boxes" style="justify-content: center; align-items: center; columns: 3; gap: 200px; margin-top: -400px;">
-            <div class="box" style="margin-right: 50px; padding-right: 94px;">
-                <h1 style="color: white; font-size: 34px;">* Nama</h1>
-                <p style="color: white;">/ Tanggal</p>
-            </div>
-            <div class="box" style="margin-left: -37px; padding-right: 94px;">
-                <h1 style="color: white; font-size: 34px;">* Nama</h1>
-                <p style="color: white;">/ Tanggal</p>
-            </div>
-            <div class="box" style="margin-left: -57px; padding-right: 94px;" >
-                <h1 style="color: white; font-size: 34px;">* Nama</h1>
-                <p style="color: white;">/ Tanggal</p>
-            </div>
-        </div>
+        <div class="boxes" style="display: flex; justify-content: center; align-items: flex-start; gap: 8px; margin-top: -480px; padding-left: 200px; padding-right: 200px;">
+  
+  <div class="box" style="background: url('assets/box.svg') no-repeat center/cover; background-size: 90%; width: 400px; height: 200px; padding: 30px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; color: white;">
+    <h1 style="font-size: 34px; margin: 0; margin-top: 20px; margin-left: 10px;">Business <br>Survival</h1>
+    <p style="margin: 10px 0 0 0; margin-left: 10px;">/ Minggu ini</p>
+  </div>
+
+  <div class="box" style="background: url('assets/box.svg') no-repeat center/cover; background-size: 90%; width: 400px; height: 200px; padding: 30px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; color: white;">
+    <h1 style="font-size: 34px; margin: 0; margin-top: 20px; margin-left: 10px;">Scholarship Seminar</h1>
+    <p style="margin: 10px 0 0 0; margin-left: 10px;">/ Bulan ini</p>
+  </div>
+
+  <div class="box" style="background: url('assets/box.svg') no-repeat center/cover; background-size: 90%; width: 400px; height: 200px; padding: 30px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; color: white;">
+    <h1 style="font-size: 34px; margin: 0; margin-top: 20px; margin-left: 10px;">ISAAC</h1>
+    <p style="margin: 10px 0 0 0; margin-left: 10px;">/ Bulan ini</p>
+  </div>
+
+</div>
+
     </div>
 
 
@@ -130,8 +136,8 @@
         style="background-image: url(assets/footer.svg); background-repeat: no-repeat; background-position: center; background-size: cover;  height: 90vh;  margin-top: 130px;">
        <div style="display: flex; gap: 10px; margin-top: 300px;">
 
-        <a class="socials" href="members.html">Youtube,  </a>
-        <a class="socials" href="members.html">Instagram,  </a>
+        <a class="socials" href="https://www.youtube.com/@IDNVHSStudentCouncil">Youtube,  </a>
+        <a class="socials" href="https://www.instagram.com/iscvhsakhwat/">Instagram,  </a>
         <a class="socials" href="members.html">Linkedin.</a>
 
        </div>

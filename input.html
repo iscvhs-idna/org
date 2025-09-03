@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Nama - ISC Attendance</title>
+</head>
+
+<style>
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-image: url('assets/login-bg.png');
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    animation: fadeIn 1s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.login-img {
+    width: 620px;
+    height: auto;
+    margin-top: -90px;
+    margin-bottom: 10px;
+}
+
+.input-row {
+    display: flex;
+    gap: -40px; 
+    margin-bottom: -30px;
+}
+
+.textfield {
+    width: 240px; 
+    height: 20px;
+    padding: 10px 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    
+}
+
+.login-btn {
+    width: 180px;
+    height: 140px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #fff;
+    background: transparent;
+    font-size: 18px;
+    font-weight: bold;
+    background-image: url('assets/submit.svg');
+    background-size: cover;
+    background-position: center;
+    margin-top: -40px;
+    margin-left: -20px;
+}
+
+
+</style>
+<body>
+  <div class="login-container">
+  <img src="assets/input.png" alt="Title Logo" class="login-img">
+  <div class="input-row">
+    <input type="text" id="personName" placeholder="Nama" class="textfield">
+    <button onclick="goToScan()" class="login-btn"></button>
+</div>
+
+
+  </div>
+
+
+
+  <script>
+    function goToScan() {
+      const name = document.getElementById('personName').value.trim();
+      if(!name) return alert("Silakan masukkan nama!");
+      localStorage.setItem("currentName", name); // save name for scan page
+      window.location.href = "scan.html"; // go to scan page
+    }
+  </script>
+
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+  import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBsEGd6N69AOOxG54EFBWT6aBeek_SkS_A",
+  authDomain: "isc-card-attendances.firebaseapp.com",
+  databaseURL: "https://isc-card-attendances-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "isc-card-attendances",
+  storageBucket: "isc-card-attendances.firebasestorage.app",
+  messagingSenderId: "447662696671",
+  appId: "1:447662696671:web:d446404030d33c5264a16a",
+  measurementId: "G-N0FMDZT6DS"
+};
+
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// Ambil nama dari localStorage
+const name = localStorage.getItem("currentName");
+
+// Function untuk catat ke Firebase tanpa notif
+function markAbsent() {
+  if(!name) return;
+  set(ref(db, 'attendance/' + name), {
+    status: 'absent',
+    timestamp: Date.now()
+  })
+  .then(() => {
+    // alert(name + " telah dicatat di Firebase!"); // notif dihapus
+    console.log(name + " telah dicatat di Firebase."); // optional log di console
+  })
+  .catch(err => console.error("Firebase error:", err));
+}
+
+// Tes langsung tanpa notif
+markAbsent();
+
+</script>
+
+
+</body>
+</html>

@@ -267,6 +267,7 @@ body {
     font-family: Montserrat, bold;
     font-size: 8vh;
     text-align: left;
+
 }
 
 .about {
@@ -279,6 +280,15 @@ body {
     font-size: 2vh;
     text-align: left;
 }
+
+.join-btn {
+  position: relative;
+  top: -35px; 
+  margin-bottom: 900x; 
+  display: inline-block;
+
+}
+
 
 .passion {
     margin-right:850px;
@@ -298,7 +308,7 @@ body {
 .background-video {
     position: absolute;
     top: 52%;
-    left: 477px;
+    left: 420px;
     transform: translate(-50%, -50%);
     width: 90%;
     height: 90%;
@@ -318,10 +328,7 @@ body {
 }
 
 .visimisi {
-    justify-content: center;
-    align-items: center;
-    padding-left: 9vh;
-    margin-top: -950px;
+   
 }
 
 

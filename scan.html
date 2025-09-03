@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan Kartu - ISC Attendance</title>
+  <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-image: url('assets/dashboard.svg');
+      background-repeat: no-repeat;
+      background-position: top center;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+      animation: fadeIn 1s ease-in forwards;
+      flex-direction: column; /* stack camera + buttons */
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    h1 { margin-bottom: 20px; }
+
+    .video-container {
+      position: relative;
+      display: inline-block;
+      border-radius: 40px;
+  
+    }
+
+    #camera { 
+      border:4px solid #fff; 
+      border-radius:12px; 
+      transform: scaleX(-1); 
+      display: block;
+      border-radius: 60px;
+    }
+
+    .card-border {
+      position: absolute;
+      border: 3px dashed darkblue;
+      border-radius: 8px;
+      pointer-events: none; 
+      box-sizing: border-box;
+    }
+
+   #status {
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 18px;
+    text-align: center;
+    color: #000;
+    background-color: #fff;    /* white background */
+    padding: 8px 12px;         /* space inside the box */
+    border-radius: 8px;        /* rounded corners */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* subtle shadow */
+}
+    .button-row {
+    display: flex;
+    justify-content: center; 
+    align-items: center; /* center the row */
+    gap: 8px;                 /* small space between buttons */
+    margin-top: 15px;         /* spacing from camera */
+}
+
+
+    .button-row button, .button-row a {
+      width: 180px;
+      height: 100px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background-size: cover;
+      background-position: center;
+      text-decoration: none;
+      color: transparent;
+    }
+
+    .button-fill { background-image: url('assets/activity.svg');}
+    .button-report { background-image: url('assets/problem.svg'); }
+    .button-scan { background-image: url('assets/scan.svg'); background-color: transparent; }
+  </style>
+</head>
+<body>
+
+  <div class="video-container" style="margin-top: 180px;">
+    <video id="camera" width="640" height="480" autoplay></video>
+    <div id="cardBorder" class="card-border"></div>
+  </div>
+
+  <div class="button-row" style="margin-top: -13px;">
+    <a href="https://example.com/activity-log" target="_blank" class="button-fill"></a>
+    <a href="https://example.com/report-problem" target="_blank" class="button-report"></a>
+    <button id="scanBtn" class="button-scan"></button>
+  </div>
+
+  <div id="status">Tekan tombol "Scan" ketika kartu siap</div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+    import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBsEGd6N69AOOxG54EFBWT6aBeek_SkS_A",
+      authDomain: "isc-card-attendances.firebaseapp.com",
+      databaseURL: "https://isc-card-attendances-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "isc-card-attendances",
+      storageBucket: "isc-card-attendances.firebasestorage.app",
+      messagingSenderId: "447662696671",
+      appId: "1:447662696671:web:d446404030d33c5264a16a",
+      measurementId: "G-N0FMDZT6DS"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const name = localStorage.getItem("currentName");
+    const video = document.getElementById('camera');
+    const status = document.getElementById('status');
+    const scanBtn = document.getElementById('scanBtn');
+    const cardBorder = document.getElementById('cardBorder');
+
+    // Start camera
+    navigator.mediaDevices.getUserMedia({ video:true })
+      .then(stream => { video.srcObject = stream; video.play(); })
+      .catch(err => status.textContent = "Gagal akses kamera: " + err);
+
+    // Set the dashed rectangle as a position guide (ID card size)
+    const cardWidth = 220;
+    const cardHeight = 340;
+    const cardX = (640 - cardWidth) / 2;
+    const cardY = (480 - cardHeight) / 2;
+
+    cardBorder.style.display = 'block';
+    cardBorder.style.left = cardX + 'px';
+    cardBorder.style.top = cardY + 'px';
+    cardBorder.style.width = cardWidth + 'px';
+    cardBorder.style.height = cardHeight + 'px';
+
+    // Scan button logic
+    scanBtn.addEventListener('click', () => {
+      cardBorder.style.boxShadow = '0 0 15px 5px #00f'; // blue glow
+      setTimeout(() => { cardBorder.style.boxShadow = 'none'; }, 300);
+
+      // Record attendance
+      set(ref(db, 'attendance/' + name), { status: 'sudah scan', timestamp: Date.now() })
+        .then(() => status.textContent = name + " telah dicatat!")
+        .catch(err => status.textContent = "Firebase error: " + err);
+    });
+  </script>
+
+</body>
+</html>
